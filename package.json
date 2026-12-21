@@ -1,0 +1,60 @@
+{
+  "name": "cloudprint",
+  "version": "0.1.0",
+  "description": "CloudPrint public API client for Node.js and TypeScript",
+  "license": "MIT",
+  "author": "CloudPrint",
+  "homepage": "https://github.com/cloudprint-me/cloudprint-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloudprint-me/cloudprint-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cloudprint-me/cloudprint-node/issues"
+  },
+  "keywords": [
+    "cloudprint",
+    "printing",
+    "pdf",
+    "zpl",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "openapi:sync": "node scripts/openapi.mjs sync",
+    "openapi:check": "node scripts/openapi.mjs check",
+    "typecheck": "tsc --noEmit",
+    "build": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test --test-timeout=20000 test/*.test.mjs",
+    "coverage": "npm run build -- --sourceMap && node --enable-source-maps test/coverage.mjs",
+    "check": "npm run format:check && npm run lint && npm run openapi:check && npm run typecheck && npm test",
+    "prepack": "npm run build",
+    "test:package": "node test/package.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}

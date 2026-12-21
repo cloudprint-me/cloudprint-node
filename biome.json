@@ -1,0 +1,14 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!dist",
+      "!!coverage",
+      "!!gl-code-quality-report.json",
+      "!!test/fixtures",
+      "!!package-lock.json"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } }
+}
