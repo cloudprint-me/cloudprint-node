@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Added README examples for printing PDFs and ZPL labels, checking job status and handling API errors.
+
 ## 0.2.0
 
 - Use Node.js 22.17 or later with TypeScript, ES modules or CommonJS.

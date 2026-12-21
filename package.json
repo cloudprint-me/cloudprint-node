@@ -1,6 +1,6 @@
 {
   "name": "@cloudprint/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Official CloudPrint SDK for Node.js and TypeScript. Print PDFs, ZPL labels and receipts on local printers from your backend.",
   "license": "MIT",
   "author": "CloudPrint",

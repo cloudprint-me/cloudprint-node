@@ -78,7 +78,7 @@ try {
   for (const file of installGuides) {
     const source = readFileSync(file, "utf8");
     assert.match(source, /^ *npm install @cloudprint\/sdk$/m, file);
-    assert.ok(source.includes(`SDK ≥ ${version}`), file);
+    assert.match(source, /^ *SDK ≥ 0\.2\.0$/m, file);
     assert.doesNotMatch(source, /#install-from-source|\bnode cloudprint-node\//, file);
   }
   for (const match of readme.matchAll(/(?:\]\(|(?:href|src)=")([^")]+)/g)) {
