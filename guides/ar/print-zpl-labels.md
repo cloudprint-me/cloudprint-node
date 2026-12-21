@@ -10,7 +10,7 @@
 
 أنشئ بيانات اعتماد لعميل واجهة البرمجة بالصلاحيات `printers:read` و`documents:write` و`print_jobs:write` و`print_jobs:read`. احفظ سرّ العميل على الخادم. ثبّت الحزمة في مشروع يعمل على Node.js 22.17 أو أحدث.
 
-SDK ≥ 0.2.0 · [التثبيت من المصدر](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

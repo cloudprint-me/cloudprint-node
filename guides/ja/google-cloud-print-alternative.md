@@ -13,7 +13,7 @@ Google Cloud Print は 2021 年 1 月にサポートを終了しました。移�
 1. CloudPrint のアカウントを作成します。すでにアカウントがあればログインしてください。対象のプリンターで印刷できるコンピューターに CloudPrint Agent をインストールし、アカウントと接続します。CloudPrint の管理画面で、プリンターがオンラインになっていることを確認します。
 2. Node.js 22.17 以降を使います。プロジェクトのディレクトリで次のコマンドを実行します。
 
-   SDK ≥ 0.2.0 · [ソースからインストール](../../README.md#install-from-source)
+   SDK ≥ 0.2.0
 
    ```sh
    npm install @cloudprint/sdk

@@ -18,7 +18,7 @@
 
 Виконайте команду в каталозі проєкту з Node.js 22.17 або новішою версією.
 
-SDK ≥ 0.2.0 · [Встановлення з вихідного коду](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

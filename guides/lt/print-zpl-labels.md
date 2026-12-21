@@ -14,7 +14,7 @@ Suderinamumą tikrinkite pagal API duomenis. Sąraše `capabilities.languageProf
 
 Naudokite Node.js 22.17 arba naujesnę versiją. Projekto kataloge įdiekite paketą.
 
-SDK ≥ 0.2.0 · [Diegimas iš pirminio kodo](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

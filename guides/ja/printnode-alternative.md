@@ -18,7 +18,7 @@ Node.js サーバーから PrintNode 経由で PDF を印刷しているなら�
 
 Node.js 22.17 以降と CloudPrint アカウントを用意します。対象のプリンターで印刷できるコンピューターに CloudPrint Agent をインストールし、アカウントに接続します。プリンターがオンラインになっていることを確認します。API クライアントに `printers:read`、`documents:write`、`print_jobs:write`、`print_jobs:read` の権限を付与し、クライアントシークレットはサーバー側で管理してください。
 
-SDK ≥ 0.2.0 · [ソースからインストール](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

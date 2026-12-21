@@ -10,7 +10,7 @@ CloudPrint에 로그인하거나 계정을 만듭니다. 대상 라벨 프린터
 
 CloudPrint에서 API 클라이언트를 만들고 `printers:read`, `documents:write`, `print_jobs:write`, `print_jobs:read` 권한을 부여합니다. 클라이언트 시크릿은 서버에만 보관하세요. Node.js 22.17 이상을 사용하는 프로젝트에서 SDK를 설치합니다.
 
-SDK ≥ 0.2.0 · [소스에서 설치](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

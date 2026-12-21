@@ -18,7 +18,7 @@
 
 在使用 Node.js 22.17 或更高版本的项目目录中安装 SDK。
 
-SDK ≥ 0.2.0 · [从源码安装](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

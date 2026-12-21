@@ -17,7 +17,7 @@ Prueba el cambio con una sola impresora. Envía los trabajos de esa impresora po
 1. Crea una cuenta de CloudPrint, instala CloudPrint Agent, conéctalo a tu cuenta y comprueba que la impresora figure en línea.
 2. Usa Node.js 22.17 o posterior e instala el SDK.
 
-   SDK ≥ 0.2.0 · [Instalación desde el código fuente](../../README.md#install-from-source)
+   SDK ≥ 0.2.0
 
    ```sh
    npm install @cloudprint/sdk

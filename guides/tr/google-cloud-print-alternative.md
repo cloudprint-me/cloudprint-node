@@ -13,7 +13,7 @@ Google, Cloud Print desteğini Ocak 2021’de sonlandırdı. CloudPrint’e geç
 1. CloudPrint hesabı oluşturun veya mevcut hesabınızla oturum açın. CloudPrint Agent’ı hedef yazıcıdan çıktı alabilen bir bilgisayara kurun. Agent’ı hesabınıza bağlayın ve yazıcının çevrimiçi göründüğünü kontrol edin.
 2. Node.js 22.17 veya daha yeni bir sürüm kullanın. Projenizin dizininde şu komutu çalıştırın.
 
-   SDK ≥ 0.2.0 · [Kaynak koddan kurulum](../../README.md#install-from-source)
+   SDK ≥ 0.2.0
 
    ```sh
    npm install @cloudprint/sdk

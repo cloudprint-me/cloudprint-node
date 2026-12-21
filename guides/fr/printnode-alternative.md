@@ -16,7 +16,7 @@ Commencez par une seule imprimante et acheminez chaque tâche par un seul servic
 
 Créez un compte CloudPrint. Installez CloudPrint Agent sur l’ordinateur qui a accès à l’imprimante, associez-le à votre compte et vérifiez que l’imprimante est en ligne. Utilisez Node.js 22.17 ou une version ultérieure.
 
-SDK ≥ 0.2.0 · [Installation à partir du code source](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

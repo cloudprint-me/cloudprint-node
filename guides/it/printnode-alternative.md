@@ -17,7 +17,7 @@ Prova il passaggio su una sola stampante. Durante la migrazione, assegna ogni or
 1. Crea un account CloudPrint o accedi al tuo account. Installa CloudPrint Agent su un computer da cui puoi già stampare, collegalo all’account e verifica che la stampante risulti online.
 2. Usa Node.js 22.17 o una versione successiva e installa l’SDK nel progetto.
 
-   SDK ≥ 0.2.0 · [Installazione dai sorgenti](../../README.md#install-from-source)
+   SDK ≥ 0.2.0
 
    ```sh
    npm install @cloudprint/sdk

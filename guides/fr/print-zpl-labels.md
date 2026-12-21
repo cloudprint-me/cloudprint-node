@@ -10,7 +10,7 @@ Créez un compte CloudPrint. Installez CloudPrint Agent sur l’ordinateur qui a
 
 Utilisez Node.js 22.17 ou une version ultérieure.
 
-SDK ≥ 0.2.0 · [Installation à partir du code source](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

@@ -14,7 +14,7 @@
 
 В проекте на Node.js 22.17 или новее установите пакет.
 
-SDK ≥ 0.2.0 · [Установка из исходников](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

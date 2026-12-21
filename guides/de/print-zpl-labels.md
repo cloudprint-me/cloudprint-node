@@ -10,7 +10,7 @@ Mit dem CloudPrint SDK können Sie ein ZPL-Etikett mit Barcode aus Ihrem Node.js
 2. Prüfen Sie die gemeldeten Druckerfunktionen. Unter `capabilities.languageProfiles` muss `zpl` stehen, und `endpoint.rawPassthroughAvailable` muss `true` sein. Prüfen Sie beides auch bei einem Zebra-Drucker.
 3. Erstellen Sie API-Zugangsdaten mit `printers:read`, `documents:write`, `print_jobs:write` und `print_jobs:read`. Bewahren Sie das Client-Geheimnis auf dem Server auf. Installieren Sie das SDK in einem Projekt mit Node.js 22.17 oder neuer.
 
-   SDK ≥ 0.2.0 · [Aus dem Quellcode installieren](../../README.md#install-from-source)
+   SDK ≥ 0.2.0
 
    ```sh
    npm install @cloudprint/sdk

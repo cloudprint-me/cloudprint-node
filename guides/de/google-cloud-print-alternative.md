@@ -14,7 +14,7 @@ Wenn Ihre Anwendung bisher über Google Cloud Print gedruckt hat, können Sie de
 
 Installieren Sie das Paket unter Node.js 22.17 oder neuer.
 
-SDK ≥ 0.2.0 · [Aus dem Quellcode installieren](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk

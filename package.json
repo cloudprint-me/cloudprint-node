@@ -1,7 +1,7 @@
 {
   "name": "@cloudprint/sdk",
   "version": "0.2.0",
-  "description": "CloudPrint public API client for Node.js and TypeScript",
+  "description": "Official CloudPrint SDK for Node.js and TypeScript. Print PDFs, ZPL labels and receipts on local printers from your backend.",
   "license": "MIT",
   "author": "CloudPrint",
   "homepage": "https://github.com/cloudprint-me/cloudprint-node#readme",
@@ -15,9 +15,22 @@
   "keywords": [
     "cloudprint",
     "printing",
+    "cloud-printing",
+    "remote-printing",
+    "printing-api",
+    "printer",
     "pdf",
+    "pdf-printing",
     "zpl",
-    "typescript"
+    "labels",
+    "label-printing",
+    "receipt-printing",
+    "thermal-printer",
+    "raw-printing",
+    "sdk",
+    "nodejs",
+    "typescript",
+    "javascript"
   ],
   "type": "module",
   "engines": {

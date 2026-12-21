@@ -12,7 +12,7 @@ Para migrar, sustituye en tu backend las llamadas a la API de Google, crea crede
 2. Crea credenciales de API con los permisos `printers:read`, `documents:write`, `print_jobs:write` y `print_jobs:read`. Guarda el secreto de cliente en el servidor.
 3. Usa Node.js 22.17 o posterior e instala el SDK.
 
-SDK ≥ 0.2.0 · [Instalación desde el código fuente](../../README.md#install-from-source)
+SDK ≥ 0.2.0
 
 ```sh
 npm install @cloudprint/sdk
