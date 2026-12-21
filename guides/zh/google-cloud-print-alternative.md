@@ -13,8 +13,10 @@ Google 云打印于 2021 年 1 月停止提供支持。迁移到 CloudPrint 时�
 1. 注册或登录 CloudPrint 账号。在一台已经能给目标打印机发送任务的电脑上安装 CloudPrint Agent，将它连接到你的账号，然后确认 CloudPrint 中显示该打印机在线。
 2. 使用 Node.js 22.17 或更高版本。在项目目录中安装 SDK。
 
+   SDK ≥ 0.2.0 · [从源码安装](../../README.md#install-from-source)
+
    ```sh
-   npm install @cloudprint/sdk@^0.2.0
+   npm install @cloudprint/sdk
    ```
 
 3. 在 CloudPrint 账号中创建 API 客户端凭据，授予 `printers:read`、`documents:write`、`print_jobs:write` 和 `print_jobs:read` 权限。将客户端密钥保存在服务端。通过 `client.printers.iterate()` 查找目标打印机的 `printerId`。

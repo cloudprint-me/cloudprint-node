@@ -14,8 +14,10 @@
 
 В проекте на Node.js 22.17 или новее установите пакет.
 
+SDK ≥ 0.2.0 · [Установка из исходников](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 Создайте API-клиента CloudPrint с правами `printers:read`, `documents:write`, `print_jobs:write` и `print_jobs:read`. Храните секрет API-клиента на сервере.

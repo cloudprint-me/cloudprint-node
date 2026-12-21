@@ -18,8 +18,10 @@ CloudPrint hesabı oluşturun veya mevcut hesabınızla oturum açın. CloudPrin
 
 Node.js 22.17 veya daha yeni bir sürüm kullanın ve projenizin dizininde şu komutu çalıştırın.
 
+SDK ≥ 0.2.0 · [Kaynak koddan kurulum](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 ## Node.js ile PDF yazdırma

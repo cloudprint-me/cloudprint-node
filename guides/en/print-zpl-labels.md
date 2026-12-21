@@ -10,8 +10,10 @@ Create a CloudPrint account or sign in. Install CloudPrint Agent on the computer
 
 Create API client credentials with `printers:read`, `documents:write`, `print_jobs:write`, and `print_jobs:read`. Keep the client secret on your server. Install the SDK in a project using Node.js 22.17 or later.
 
+SDK ≥ 0.2.0 · [Install from source](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 ## Print a Code 128 barcode label

@@ -17,8 +17,10 @@
 1. Создайте аккаунт CloudPrint или войдите в кабинет. Установите CloudPrint Agent на компьютер, с которого уже можно печатать на нужном принтере. Подключите агент к аккаунту и убедитесь, что принтер отображается в кабинете со статусом `online`. [Создать аккаунт](https://my.cloudprint.me/?mode=register) · [Скачать CloudPrint Agent](https://cloudprint.me/download-agent/)
 2. Используйте Node.js 22.17 или новее. Выполните команду в каталоге проекта.
 
+   SDK ≥ 0.2.0 · [Установка из исходников](../../README.md#install-from-source)
+
    ```sh
-   npm install @cloudprint/sdk@^0.2.0
+   npm install @cloudprint/sdk
    ```
 
 3. Выдайте API-клиенту права `printers:read`, `documents:write`, `print_jobs:write` и `print_jobs:read`. Храните секрет API-клиента только на сервере.

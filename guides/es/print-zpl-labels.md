@@ -10,8 +10,10 @@ Con el SDK de CloudPrint puedes enviar comandos ZPL desde tu servidor Node.js a 
 2. Verifica que `capabilities.languageProfiles` incluya `zpl` y que `endpoint.rawPassthroughAvailable` sea `true`. La compatibilidad con el envío directo de comandos RAW depende de la impresora y de su cola de impresión.
 3. Usa Node.js 22.17 o posterior. Crea un cliente de API con los permisos `printers:read`, `documents:write`, `print_jobs:write` y `print_jobs:read`. Guarda el secreto en el servidor e instala el SDK.
 
+   SDK ≥ 0.2.0 · [Instalación desde el código fuente](../../README.md#install-from-source)
+
    ```sh
-   npm install @cloudprint/sdk@^0.2.0
+   npm install @cloudprint/sdk
    ```
 
 ## Imprime una etiqueta ZPL con código de barras

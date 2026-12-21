@@ -14,8 +14,10 @@ Wenn Ihre Anwendung bisher über Google Cloud Print gedruckt hat, können Sie de
 
 Installieren Sie das Paket unter Node.js 22.17 oder neuer.
 
+SDK ≥ 0.2.0 · [Aus dem Quellcode installieren](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 Speichern Sie den Beispielcode als `print.mjs`. Setzen Sie `CLOUDPRINT_CLIENT_ID` und `CLOUDPRINT_CLIENT_SECRET` auf die Werte Ihres API-Clients und lassen Sie `CLOUDPRINT_PRINTER_ID` zunächst ungesetzt. Starten Sie `node print.mjs`. Das Skript ruft mit `client.printers.iterate()` die verfügbaren Drucker ab und zeigt deren IDs an.

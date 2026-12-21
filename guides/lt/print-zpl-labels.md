@@ -14,8 +14,10 @@ Suderinamumą tikrinkite pagal API duomenis. Sąraše `capabilities.languageProf
 
 Naudokite Node.js 22.17 arba naujesnę versiją. Projekto kataloge įdiekite paketą.
 
+SDK ≥ 0.2.0 · [Diegimas iš pirminio kodo](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 Sukurkite „CloudPrint“ API kliento prisijungimo duomenis ir suteikite jam `printers:read`, `documents:write`, `print_jobs:write` ir `print_jobs:read` teises. Kliento slaptąjį raktą laikykite serveryje.

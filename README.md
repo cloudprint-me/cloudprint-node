@@ -18,12 +18,22 @@ Print PDFs, labels and receipts from a Node.js server. The SDK includes TypeScri
 Use Node.js 22.17 or later. Run this command in your application directory.
 
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
-### Upgrading from 0.1.2
+These examples require SDK 0.2.0 or later. If you have an earlier version, [install from source](https://github.com/cloudprint-me/cloudprint-node#install-from-source).
 
-Version 0.2.0 changes the client API. Keep the `@cloudprint/sdk` import path. Update your code to create a client with `CloudPrint.account()` or `CloudPrint.bearer()`. Start with [printer discovery](https://github.com/cloudprint-me/cloudprint-node#find-a-printer) to check access. Review [print job methods](https://github.com/cloudprint-me/cloudprint-node/blob/main/docs/printing.md) and [error handling](https://github.com/cloudprint-me/cloudprint-node/blob/main/docs/reference.md#timeouts-errors-and-retries) before sending a job.
+### Install from source
+
+From your application directory, build and install the 0.2.0 package. Skip the first line if you already have the source in `cloudprint-node`.
+
+```sh
+git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git &&
+(cd cloudprint-node && npm ci --ignore-scripts && npm pack) &&
+npm install ./cloudprint-node/cloudprint-sdk-0.2.0.tgz
+```
+
+Keep the archive at the path recorded in `package-lock.json` on every machine that runs `npm ci`, including your build server.
 
 ## Find a printer
 

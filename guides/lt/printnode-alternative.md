@@ -18,8 +18,10 @@ Pirmiausia išbandykite perėjimą su vienu spausdintuvu. Kiekvieną užsakymą 
 2. „CloudPrint“ paskyroje sukurkite API kliento prisijungimo duomenis ir suteikite jam `printers:read`, `documents:write`, `print_jobs:write` ir `print_jobs:read` teises. Kliento slaptąjį raktą laikykite tik serveryje.
 3. Naudokite Node.js 22.17 arba naujesnę versiją. Projekto kataloge paleiskite šią komandą.
 
+   SDK ≥ 0.2.0 · [Diegimas iš pirminio kodo](../../README.md#install-from-source)
+
    ```sh
-   npm install @cloudprint/sdk@^0.2.0
+   npm install @cloudprint/sdk
    ```
 
 ## Kaip iš Node.js išspausdinti PDF

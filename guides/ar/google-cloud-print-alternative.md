@@ -13,8 +13,10 @@
 1. أنشئ حسابًا على CloudPrint أو سجّل الدخول. ثبّت CloudPrint Agent على جهاز يمكنه الطباعة على الطابعة التي تريد استخدامها. اربط البرنامج بحسابك وتأكّد من ظهور الطابعة على أنها متصلة.
 2. استخدم Node.js 22.17 أو إصدارًا أحدث. نفّذ الأمر التالي في مجلّد مشروعك.
 
+   SDK ≥ 0.2.0 · [التثبيت من المصدر](../../README.md#install-from-source)
+
    ```sh
-   npm install @cloudprint/sdk@^0.2.0
+   npm install @cloudprint/sdk
    ```
 
 3. أنشئ بيانات اعتماد عميل لواجهة API في حسابك على CloudPrint، وامنح العميل الصلاحيات `printers:read` و`documents:write` و`print_jobs:write` و`print_jobs:read`. احتفظ بالمفتاح السري للعميل على خادمك. استخدم الدالة `client.printers.iterate()` للعثور على معرّف الطابعة `printerId` في CloudPrint.

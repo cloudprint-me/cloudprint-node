@@ -16,8 +16,10 @@ Testen Sie die Umstellung zuerst mit einem Drucker. Schicken Sie jeden Auftrag w
 
 Sie brauchen ein CloudPrint-Konto und Node.js 22.17 oder neuer. Installieren Sie den CloudPrint Agent auf einem Rechner, der bereits auf dem gewünschten Drucker drucken kann. Verbinden Sie den Agent mit dem Konto und prüfen Sie, ob der Drucker online ist. Geben Sie Ihrem API-Client die Berechtigungen `printers:read`, `documents:write`, `print_jobs:write` und `print_jobs:read`. Bewahren Sie das Client-Secret ausschließlich auf dem Server auf.
 
+SDK ≥ 0.2.0 · [Aus dem Quellcode installieren](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 ## PDF aus Node.js drucken

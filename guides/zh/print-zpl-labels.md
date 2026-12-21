@@ -10,8 +10,10 @@
 
 创建 CloudPrint API 客户端，授予 `printers:read`、`documents:write`、`print_jobs:write` 和 `print_jobs:read` 权限。客户端密钥只保存在服务端。在 Node.js 22.17 或更高版本的项目中安装 SDK。
 
+SDK ≥ 0.2.0 · [从源码安装](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 ## 打印一张 Code 128 条码标签

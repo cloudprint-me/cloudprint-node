@@ -18,8 +18,10 @@
 
 ثبّت الحزمة في مشروع يعمل على Node.js 22.17 أو إصدار أحدث.
 
+SDK ≥ 0.2.0 · [التثبيت من المصدر](../../README.md#install-from-source)
+
 ```sh
-npm install @cloudprint/sdk@^0.2.0
+npm install @cloudprint/sdk
 ```
 
 ## طباعة ملف PDF باستخدام Node.js

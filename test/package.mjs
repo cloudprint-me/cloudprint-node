@@ -64,9 +64,13 @@ try {
   assert.ok(installGuides.length);
   for (const file of ["README.md", ...installGuides]) {
     const source = readFileSync(file, "utf8");
-    assert.match(source, /^ *npm install @cloudprint\/sdk@\^0\.2\.0$/m, file);
-    assert.doesNotMatch(source, /git clone|\.tgz\b|\bnode cloudprint-node\//, file);
+    assert.match(source, /^ *npm install @cloudprint\/sdk$/m, file);
+    assert.ok(source.includes(version), file);
+    assert.ok(source.includes("#install-from-source"), file);
+    assert.doesNotMatch(source, /\bnode cloudprint-node\//, file);
   }
+  assert.match(readme, /^### Install from source$/m);
+  assert.ok(readme.includes(`npm install ./cloudprint-node/${basename(archive)}`));
   for (const match of readme.matchAll(/\]\(([^)]+)\)/g)) {
     assert.equal(
       new URL(match[1]).protocol,
