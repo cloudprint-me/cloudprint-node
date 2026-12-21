@@ -14,7 +14,7 @@ import {
   isReadyToPrint,
   parseInstallationCallback,
   parseOnboardingCallback,
-} from "cloudprint";
+} from "@cloudprint/sdk";
 
 const { CLOUDPRINT_APP_CLIENT_ID, CLOUDPRINT_KEY_ID, CLOUDPRINT_PRIVATE_KEY_PATH } = process.env;
 if (!CLOUDPRINT_APP_CLIENT_ID || !CLOUDPRINT_KEY_ID || !CLOUDPRINT_PRIVATE_KEY_PATH) {
@@ -25,7 +25,7 @@ const app = CloudPrint.application({
   keyId: CLOUDPRINT_KEY_ID,
   privateKey: await readFile(CLOUDPRINT_PRIVATE_KEY_PATH),
 });
-/** @type {import("cloudprint").Permission[]} */
+/** @type {import("@cloudprint/sdk").Permission[]} */
 const permissions = ["printers:read", "documents:write", "print_jobs:write", "print_jobs:read"];
 ```
 
@@ -134,7 +134,7 @@ Follow cursors and select a printer whose status and agent status are both `onli
 Pass a `signer` instead of `privateKey` to keep key material outside your process. The SDK prepares the protected header, claims and fresh `jti`. Your adapter receives the exact signing bytes and an `AbortSignal`. Ask the provider for RSASSA-PKCS1-v1_5 with SHA-256 using a registered RSA key of at least 2048 bits. Hash exactly once. Return the raw signature as a `Uint8Array` or `Buffer`. Decode Base64 first if your provider returns text. Never log the input or signature.
 
 ```ts
-import { CloudPrint, type RS256Signer } from "cloudprint";
+import { CloudPrint, type RS256Signer } from "@cloudprint/sdk";
 
 export function application(clientId: string, keyId: string, signWithKms: RS256Signer) {
   return CloudPrint.application({

@@ -14,9 +14,7 @@
 2. استخدم Node.js 22.17 أو إصدارًا أحدث. نفّذ الأمر التالي في مجلّد مشروعك.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. أنشئ بيانات اعتماد عميل لواجهة API في حسابك على CloudPrint، وامنح العميل الصلاحيات `printers:read` و`documents:write` و`print_jobs:write` و`print_jobs:read`. احتفظ بالمفتاح السري للعميل على خادمك. استخدم الدالة `client.printers.iterate()` للعثور على معرّف الطابعة `printerId` في CloudPrint.

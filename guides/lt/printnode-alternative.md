@@ -19,9 +19,7 @@ Pirmiausia išbandykite perėjimą su vienu spausdintuvu. Kiekvieną užsakymą 
 3. Naudokite Node.js 22.17 arba naujesnę versiją. Projekto kataloge paleiskite šią komandą.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 ## Kaip iš Node.js išspausdinti PDF

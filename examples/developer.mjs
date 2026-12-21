@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { CloudPrint, parseInstallationCallback } from "cloudprint";
+import { CloudPrint, parseInstallationCallback } from "@cloudprint/sdk";
 import { report, required, requireWritePermission } from "./common.mjs";
 
 const action = process.argv[2];
@@ -12,7 +12,7 @@ const app = CloudPrint.application({
   keyId: required("CLOUDPRINT_KEY_ID"),
   privateKey: await readFile(required("CLOUDPRINT_PRIVATE_KEY_PATH")),
 });
-/** @type {import("cloudprint").Permission[]} */
+/** @type {import("@cloudprint/sdk").Permission[]} */
 const permissions = ["printers:read"];
 
 async function main() {

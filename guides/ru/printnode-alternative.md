@@ -18,9 +18,7 @@
 2. Используйте Node.js 22.17 или новее. Выполните команду в каталоге проекта.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. Выдайте API-клиенту права `printers:read`, `documents:write`, `print_jobs:write` и `print_jobs:read`. Храните секрет API-клиента только на сервере.

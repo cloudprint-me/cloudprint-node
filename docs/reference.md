@@ -1,6 +1,6 @@
 # Node.js SDK reference
 
-Use ES modules or `const { CloudPrint } = require("cloudprint")` in CommonJS. TypeScript declarations are included. Install `@types/node` for your Node.js version and use `strict` and `module: "NodeNext"`. The examples use JavaScript modules with top-level await.
+Use ES modules or `const { CloudPrint } = require("@cloudprint/sdk")` in CommonJS. TypeScript declarations are included. Install `@types/node` for your Node.js version and use `strict` and `module: "NodeNext"`. The examples use JavaScript modules with top-level await.
 
 ## Resource guide
 
@@ -22,7 +22,7 @@ No credentials are required. Select the intended platform, architecture and form
 
 ```js
 import { createWriteStream } from "node:fs";
-import { CloudPrint } from "cloudprint";
+import { CloudPrint } from "@cloudprint/sdk";
 
 const downloads = CloudPrint.downloads();
 const catalog = await downloads.releases();
@@ -47,10 +47,10 @@ The default API origin is `https://public-api.cloudprint.me`. Overriding `apiUrl
 All factories accept `timeoutMs` (default 60,000). Each network method accepts final request options with `timeoutMs`, `signal` and a nonsecret `requestId`. The deadline covers token acquisition, any authentication retry and reading the response. JSON responses are limited to 16 MiB. A mismatched account, invitation, job ID or requested usage month raises `InvalidResponseError`.
 
 ```js
-import { ApiError, InvalidResponseError, TransportError } from "cloudprint";
+import { ApiError, InvalidResponseError, TransportError } from "@cloudprint/sdk";
 
 /**
- * @param {import("cloudprint").BearerClient} client
+ * @param {import("@cloudprint/sdk").BearerClient} client
  * @param {string} jobId
  * @param {AbortSignal} signal
  */
@@ -81,7 +81,7 @@ The default transport uses Node HTTP. All factories also accept `fetch`, for exa
 Forward the original `RequestInit` unchanged. The SDK supplies a one-shot `ReadableStream` and `duplex: "half"` for every POST and DELETE, including empty bodies. This prevents Node's built-in `fetch` from silently repeating a write after HTTP 421. Mock responses must use the API's snake_case fields. The SDK converts them to camelCase for callers.
 
 ```js
-import { CloudPrint } from "cloudprint";
+import { CloudPrint } from "@cloudprint/sdk";
 
 const downloads = CloudPrint.downloads({ fetch: globalThis.fetch });
 const catalog = await downloads.releases({ signal: AbortSignal.timeout(10_000) });
@@ -90,7 +90,9 @@ console.log(catalog.available);
 
 ## Run the examples
 
-From the [SDK checkout](https://github.com/cloudprint-me/cloudprint-node#install), run `npm ci` and `npm run build`. For an Account API Client, set `CLOUDPRINT_CLIENT_ID` and `CLOUDPRINT_CLIENT_SECRET`. For a Developer Application, set `CLOUDPRINT_APP_CLIENT_ID`, `CLOUDPRINT_KEY_ID` and `CLOUDPRINT_PRIVATE_KEY_PATH`. The [print example](https://github.com/cloudprint-me/cloudprint-node/blob/main/examples/print.mjs) uses `CLOUDPRINT_ACCESS_TOKEN` if set. Otherwise it requests only the scopes required by the command. Errors include safe diagnostic fields.
+[Install the SDK](https://github.com/cloudprint-me/cloudprint-node#install) in your application. Save [common.mjs](https://github.com/cloudprint-me/cloudprint-node/blob/main/examples/common.mjs) and either [print.mjs](https://github.com/cloudprint-me/cloudprint-node/blob/main/examples/print.mjs) or [developer.mjs](https://github.com/cloudprint-me/cloudprint-node/blob/main/examples/developer.mjs) in an `examples/` directory. Keep their original filenames. Run the commands below from your application directory.
+
+For an Account API Client, set `CLOUDPRINT_CLIENT_ID` and `CLOUDPRINT_CLIENT_SECRET`. For a Developer Application, set `CLOUDPRINT_APP_CLIENT_ID`, `CLOUDPRINT_KEY_ID` and `CLOUDPRINT_PRIVATE_KEY_PATH`. The print example uses `CLOUDPRINT_ACCESS_TOKEN` if set. Otherwise it requests only the scopes required by the command. Errors include safe diagnostic fields.
 
 | Command                                           | Additional inputs                                                                                                      |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -104,4 +106,4 @@ From the [SDK checkout](https://github.com/cloudprint-me/cloudprint-node#install
 | `node examples/developer.mjs callback`            | `CLOUDPRINT_CALLBACK_URL` and the saved `CLOUDPRINT_STATE`                                                             |
 | `node examples/developer.mjs create`              | `CLOUDPRINT_CUSTOMER_ID`, `CLOUDPRINT_CUSTOMER_NAME`, `CLOUDPRINT_RETURN_URI`, `CLOUDPRINT_STATE`, `CLOUDPRINT_OUTPUT` |
 
-For each print command, set `CLOUDPRINT_PRINTER_ID`. Printing and managed account creation require an explicit `CLOUDPRINT_IDEMPOTENCY_KEY` and `CLOUDPRINT_ALLOW_WRITES=yes`. Enable writes only for the intended command. Generate a fresh state with `generateState()`, save it privately, and consume it once on callback. The [developer example](https://github.com/cloudprint-me/cloudprint-node/blob/main/examples/developer.mjs) requests printer discovery only. Use a new private file path in `CLOUDPRINT_OUTPUT` for the consent or invitation URL. Preserve all original creation inputs if you need to recover the same invitation.
+For each print command, set `CLOUDPRINT_PRINTER_ID`. Printing and managed account creation require an explicit `CLOUDPRINT_IDEMPOTENCY_KEY` and `CLOUDPRINT_ALLOW_WRITES=yes`. Enable writes only for the intended command. Generate a fresh state with `generateState()`, save it privately, and consume it once on callback. The developer example requests printer discovery only. Use a new private file path in `CLOUDPRINT_OUTPUT` for the consent or invitation URL. Preserve all original creation inputs if you need to recover the same invitation.

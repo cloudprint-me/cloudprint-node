@@ -15,15 +15,15 @@ Print PDFs, labels and receipts from a Node.js server. The SDK includes TypeScri
 
 ## Install
 
-Use Node.js 22.17 or later. Before the first npm release, run these commands from your application directory to install the SDK from GitHub.
+Use Node.js 22.17 or later. Run this command in your application directory.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
-This installs a local archive. Keep the `.tgz` at the path recorded in `package-lock.json` on every machine that runs `npm ci`, including your build server.
+### Upgrading from 0.1.2
+
+Version 0.2.0 changes the client API. Keep the `@cloudprint/sdk` import path. Update your code to create a client with `CloudPrint.account()` or `CloudPrint.bearer()`. Start with [printer discovery](https://github.com/cloudprint-me/cloudprint-node#find-a-printer) to check access. Review [print job methods](https://github.com/cloudprint-me/cloudprint-node/blob/main/docs/printing.md) and [error handling](https://github.com/cloudprint-me/cloudprint-node/blob/main/docs/reference.md#timeouts-errors-and-retries) before sending a job.
 
 ## Find a printer
 
@@ -35,7 +35,7 @@ This installs a local archive. Keep the `.tgz` at the path recorded in `package-
 Save this as `printers.mjs` and run `node printers.mjs`. It only lists printers.
 
 ```js
-import { CloudPrint } from "cloudprint";
+import { CloudPrint } from "@cloudprint/sdk";
 
 const { CLOUDPRINT_CLIENT_ID, CLOUDPRINT_CLIENT_SECRET } = process.env;
 if (!CLOUDPRINT_CLIENT_ID || !CLOUDPRINT_CLIENT_SECRET) {
@@ -55,15 +55,48 @@ for await (const printer of client.printers.iterate()) {
 
 ## Send a PDF
 
-Choose a printer with both statuses `online`. Grant `documents:write` and `print_jobs:write` to the client. Set `CLOUDPRINT_PRINTER_ID` and put `packing-slip.pdf` in your application directory. Leave `CLOUDPRINT_ACCESS_TOKEN` unset to use the same credentials.
+Choose a printer with both statuses `online`. Grant `documents:write` and `print_jobs:write` to the same API client. Set `CLOUDPRINT_PRINTER_ID` and put `packing-slip.pdf` in your application directory. Save this as `print.mjs`.
+
+```js
+import { CloudPrint } from "@cloudprint/sdk";
+
+/** @param {string} name */
+function required(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`Set ${name}`);
+  return value;
+}
+
+const action = process.argv[2];
+if (action !== "pdf" && action !== "status") throw new Error("Choose pdf or status");
+if (action === "pdf" && process.env.CLOUDPRINT_ALLOW_WRITES !== "yes") {
+  throw new Error("Set CLOUDPRINT_ALLOW_WRITES=yes to print");
+}
+
+const client = CloudPrint.account({
+  clientId: required("CLOUDPRINT_CLIENT_ID"),
+  clientSecret: required("CLOUDPRINT_CLIENT_SECRET"),
+  scopes: action === "status" ? ["print_jobs:read"] : ["documents:write", "print_jobs:write"],
+});
+
+const job =
+  action === "status"
+    ? await client.printJobs.get(required("CLOUDPRINT_JOB_ID"))
+    : await client.printJobs.fromFile({
+        printerId: required("CLOUDPRINT_PRINTER_ID"),
+        file: "packing-slip.pdf",
+        idempotencyKey: required("CLOUDPRINT_IDEMPOTENCY_KEY"),
+      });
+console.log(job.printJobId, job.status);
+```
 
 **This command prints a document.** Confirm the printer and file first. Set `CLOUDPRINT_IDEMPOTENCY_KEY` to a unique value for this print, such as `order-1042-slip-1`. Save it before sending.
 
 ```sh
-CLOUDPRINT_PDF=packing-slip.pdf CLOUDPRINT_ALLOW_WRITES=yes node cloudprint-node/examples/print.mjs pdf
+CLOUDPRINT_ALLOW_WRITES=yes node print.mjs pdf
 ```
 
-Save the returned job ID. With `print_jobs:read`, set `CLOUDPRINT_JOB_ID` and run `node cloudprint-node/examples/print.mjs status`. A `printed` job reached the operating system's print queue.
+Save the returned job ID. With `print_jobs:read`, set `CLOUDPRINT_JOB_ID` and run `node print.mjs status`. A `printed` job reached the operating system's print queue.
 
 If a request times out, retry with the **same key, printer, file and options**. Use a new key for an extra copy. For a rate limit, honor `ApiError.retryAfter`. See [errors and retries](https://github.com/cloudprint-me/cloudprint-node/blob/main/docs/reference.md#timeouts-errors-and-retries).
 

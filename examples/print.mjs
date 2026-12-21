@@ -1,4 +1,4 @@
-import { CloudPrint, isTerminal } from "cloudprint";
+import { CloudPrint, isTerminal } from "@cloudprint/sdk";
 import { report, required, requireWritePermission } from "./common.mjs";
 
 const action = process.argv[2];

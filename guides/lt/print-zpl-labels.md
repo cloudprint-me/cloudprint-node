@@ -15,9 +15,7 @@ Suderinamumą tikrinkite pagal API duomenis. Sąraše `capabilities.languageProf
 Naudokite Node.js 22.17 arba naujesnę versiją. Projekto kataloge įdiekite paketą.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 Sukurkite „CloudPrint“ API kliento prisijungimo duomenis ir suteikite jam `printers:read`, `documents:write`, `print_jobs:write` ir `print_jobs:read` teises. Kliento slaptąjį raktą laikykite serveryje.

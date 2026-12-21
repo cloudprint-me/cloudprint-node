@@ -19,9 +19,7 @@
 ثبّت الحزمة في مشروع يعمل على Node.js 22.17 أو إصدار أحدث.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## طباعة ملف PDF باستخدام Node.js

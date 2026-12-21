@@ -11,9 +11,7 @@ Bir CloudPrint hesabı oluşturun veya mevcut hesabınızla oturum açın. Cloud
 CloudPrint’te `printers:read`, `documents:write`, `print_jobs:write` ve `print_jobs:read` izinlerine sahip bir API istemcisi oluşturun. İstemci sırrını sunucunuzda saklayın. Node.js 22.17 veya üzerini kullanan projenizde paketi yükleyin.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Code 128 barkodlu deneme etiketi yazdırın

@@ -1,4 +1,4 @@
-import { ApiError, InvalidResponseError, TransportError } from "cloudprint";
+import { ApiError, InvalidResponseError, TransportError } from "@cloudprint/sdk";
 
 /** @param {string} name */
 export function required(name) {

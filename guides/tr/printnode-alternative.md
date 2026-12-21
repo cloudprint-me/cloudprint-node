@@ -19,9 +19,7 @@ CloudPrint hesabı oluşturun veya mevcut hesabınızla oturum açın. CloudPrin
 Node.js 22.17 veya daha yeni bir sürüm kullanın ve projenizin dizininde şu komutu çalıştırın.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Node.js ile PDF yazdırma

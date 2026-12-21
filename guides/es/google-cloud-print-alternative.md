@@ -13,9 +13,7 @@ Para migrar, sustituye en tu backend las llamadas a la API de Google, crea crede
 3. Usa Node.js 22.17 o posterior e instala el SDK.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Imprime un PDF desde Node.js

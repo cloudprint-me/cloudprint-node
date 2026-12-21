@@ -39,7 +39,7 @@ jobs:
       - name: Install and exercise the npm archive
         run: |
           npm pack
-          npm run test:package -- ./cloudprint-*.tgz
+          npm run test:package -- ./cloudprint-sdk-*.tgz
       - name: Check the published contract
         if: github.event_name != 'pull_request' && matrix.node == '26.x'
         run: |

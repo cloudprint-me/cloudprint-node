@@ -19,9 +19,7 @@
 Виконайте команду в каталозі проєкту з Node.js 22.17 або новішою версією.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Як надрукувати PDF із Node.js

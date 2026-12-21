@@ -14,9 +14,7 @@ Jei anksčiau PDF dokumentus iš Node.js serverio siuntėte į nuotolinį spausd
 2. Naudokite Node.js 22.17 arba naujesnę versiją. Projekto kataloge paleiskite šią komandą.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. „CloudPrint“ paskyroje sukurkite API kliento prisijungimo duomenis ir suteikite jam `printers:read`, `documents:write`, `print_jobs:write` ir `print_jobs:read` teises. API kliento slaptąjį raktą laikykite serveryje. Spausdintuvo identifikatorių `printerId` rasite iškvietę `client.printers.iterate()`.

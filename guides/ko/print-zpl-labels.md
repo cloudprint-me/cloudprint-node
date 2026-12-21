@@ -1,6 +1,6 @@
 # Node.js에서 ZPL 라벨 인쇄하기
 
-Node.js 서버에서 `cloudprint`를 사용해 ZPL 바코드 라벨을 인쇄할 수 있습니다. 서버는 라벨을 구성하는 ZPL 명령을 RAW 데이터로 CloudPrint API에 보냅니다. 대상 프린터로 이미 인쇄할 수 있는 컴퓨터의 CloudPrint Agent가 명령을 전달합니다.
+Node.js 서버에서 `@cloudprint/sdk`를 사용해 ZPL 바코드 라벨을 인쇄할 수 있습니다. 서버는 라벨을 구성하는 ZPL 명령을 RAW 데이터로 CloudPrint API에 보냅니다. 대상 프린터로 이미 인쇄할 수 있는 컴퓨터의 CloudPrint Agent가 명령을 전달합니다.
 
 [다른 언어로 이 가이드 읽기](../README.md#zpl-label-printing)
 
@@ -11,9 +11,7 @@ CloudPrint에 로그인하거나 계정을 만듭니다. 대상 라벨 프린터
 CloudPrint에서 API 클라이언트를 만들고 `printers:read`, `documents:write`, `print_jobs:write`, `print_jobs:read` 권한을 부여합니다. 클라이언트 시크릿은 서버에만 보관하세요. Node.js 22.17 이상을 사용하는 프로젝트에서 SDK를 설치합니다.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Code 128 바코드가 들어간 테스트 라벨 인쇄하기

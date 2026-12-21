@@ -17,9 +17,7 @@ Jeśli Twoja aplikacja Node.js wysyła pliki PDF na drukarki przez PrintNode, mo
 3. Użyj Node.js 22.17 lub nowszego i zainstaluj pakiet w swoim projekcie.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 ## Jak wydrukować PDF z Node.js

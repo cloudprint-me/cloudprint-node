@@ -13,7 +13,7 @@ import {
   type Printer,
   type PrintJob,
   type PrintOptions,
-} from "cloudprint";
+} from "@cloudprint/sdk";
 
 const state = generateState();
 const installationId = randomUUID();

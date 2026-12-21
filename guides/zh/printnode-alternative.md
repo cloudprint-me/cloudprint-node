@@ -19,9 +19,7 @@
 在使用 Node.js 22.17 或更高版本的项目目录中安装 SDK。
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## 用 Node.js 远程打印 PDF

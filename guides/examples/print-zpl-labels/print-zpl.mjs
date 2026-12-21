@@ -1,4 +1,4 @@
-import { CloudPrint } from "cloudprint";
+import { CloudPrint } from "@cloudprint/sdk";
 
 const {
   CLOUDPRINT_CLIENT_ID: clientId,

@@ -14,9 +14,7 @@ Google a mis fin à la prise en charge de Google Cloud Print en janvier 2021. Po
 2. Utilisez Node.js 22.17 ou une version ultérieure. Exécutez la commande suivante dans votre projet.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. Créez les identifiants du client API dans votre compte CloudPrint avec les autorisations `printers:read`, `documents:write`, `print_jobs:write` et `print_jobs:read`. Conservez le secret client côté serveur. Utilisez `client.printers.iterate()` pour récupérer le `printerId` de votre imprimante dans CloudPrint.

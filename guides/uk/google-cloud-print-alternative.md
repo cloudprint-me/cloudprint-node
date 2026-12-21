@@ -14,9 +14,7 @@ Google припинив підтримку Google Cloud Print у січні 2021
 2. У проєкті з Node.js 22.17 або новішою версією виконайте команду.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. В обліковому записі CloudPrint створіть облікові дані клієнта API з дозволами `printers:read`, `documents:write`, `print_jobs:write` і `print_jobs:read`. Зберігайте секрет клієнта на сервері. Щоб дізнатися `printerId` потрібного принтера, викличте `client.printers.iterate()`.

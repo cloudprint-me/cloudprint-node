@@ -14,9 +14,7 @@ Google, Cloud Print desteğini Ocak 2021’de sonlandırdı. CloudPrint’e geç
 2. Node.js 22.17 veya daha yeni bir sürüm kullanın. Projenizin dizininde şu komutu çalıştırın.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. CloudPrint hesabınızda `printers:read`, `documents:write`, `print_jobs:write` ve `print_jobs:read` izinleriyle API istemci kimlik bilgileri oluşturun. İstemci sırrını sunucunuzda saklayın. Yazıcının CloudPrint `printerId` değerini `client.printers.iterate()` ile bulabilirsiniz.

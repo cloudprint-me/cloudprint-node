@@ -11,9 +11,7 @@ Zaloguj się do CloudPrint. Zainstaluj CloudPrint Agent na komputerze, z któreg
 Użyj Node.js 22.17 lub nowszej wersji i zainstaluj SDK.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 Utwórz klienta API z uprawnieniami `printers:read`, `documents:write`, `print_jobs:write` i `print_jobs:read`. Przechowuj sekret klienta wyłącznie na serwerze.

@@ -1,6 +1,6 @@
 # Print ZPL labels from Node.js
 
-Send a barcode label from a Node.js server to a ZPL-compatible thermal printer with `cloudprint`. Your application prepares the ZPL commands and submits them to the CloudPrint API. CloudPrint Agent forwards the job from a computer that can already print to the target device.
+Send a barcode label from a Node.js server to a ZPL-compatible thermal printer with `@cloudprint/sdk`. Your application prepares the ZPL commands and submits them to the CloudPrint API. CloudPrint Agent forwards the job from a computer that can already print to the target device.
 
 [Read this guide in another language](../README.md#zpl-label-printing)
 
@@ -11,9 +11,7 @@ Create a CloudPrint account or sign in. Install CloudPrint Agent on the computer
 Create API client credentials with `printers:read`, `documents:write`, `print_jobs:write`, and `print_jobs:read`. Keep the client secret on your server. Install the SDK in a project using Node.js 22.17 or later.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Print a Code 128 barcode label

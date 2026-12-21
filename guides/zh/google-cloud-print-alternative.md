@@ -14,9 +14,7 @@ Google 云打印于 2021 年 1 月停止提供支持。迁移到 CloudPrint 时�
 2. 使用 Node.js 22.17 或更高版本。在项目目录中安装 SDK。
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. 在 CloudPrint 账号中创建 API 客户端凭据，授予 `printers:read`、`documents:write`、`print_jobs:write` 和 `print_jobs:read` 权限。将客户端密钥保存在服务端。通过 `client.printers.iterate()` 查找目标打印机的 `printerId`。

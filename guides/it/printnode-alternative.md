@@ -18,9 +18,7 @@ Prova il passaggio su una sola stampante. Durante la migrazione, assegna ogni or
 2. Usa Node.js 22.17 o una versione successiva e installa l’SDK nel progetto.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. Crea le credenziali del client API con i permessi `printers:read`, `documents:write`, `print_jobs:write` e `print_jobs:read`. Conserva il segreto del client sul server.

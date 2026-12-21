@@ -18,9 +18,7 @@ Prueba el cambio con una sola impresora. Envía los trabajos de esa impresora po
 2. Usa Node.js 22.17 o posterior e instala el SDK.
 
    ```sh
-   git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-   (cd cloudprint-node && npm ci && npm pack)
-   npm install ./cloudprint-node/cloudprint-*.tgz
+   npm install @cloudprint/sdk@^0.2.0
    ```
 
 3. Crea credenciales de API con los permisos `printers:read`, `documents:write`, `print_jobs:write` y `print_jobs:read`. Guarda el secreto en el servidor.

@@ -19,9 +19,7 @@ CloudPrint 계정을 만들거나 로그인합니다. 대상 프린터로 인쇄
 Node.js 22.17 이상을 사용하고 프로젝트 디렉터리에서 SDK를 설치합니다.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## Node.js에서 PDF 원격 인쇄하기

@@ -7,7 +7,7 @@
 Create an [Account API Client](https://cloudprint.me/docs/api/authentication/). Give it only the scopes your integration needs. Set `CLOUDPRINT_CLIENT_ID` and `CLOUDPRINT_CLIENT_SECRET` on your server. To list printers alone you need only `printers:read`. The client below also requests the permissions used by the print examples. Save this example as `printers.mjs` and run `node printers.mjs`. The next two sections build on the same script.
 
 ```js
-import { CloudPrint, isTerminal } from "cloudprint";
+import { CloudPrint, isTerminal } from "@cloudprint/sdk";
 
 function env(/** @type {string} */ name) {
   const value = process.env[name];
@@ -106,7 +106,7 @@ All print methods accept the same optional `options` object. Inspect the printer
 If your service already issues short-lived access tokens, supply the raw token without a `Bearer ` prefix. Keep one client per token. This client exposes the Print API resources and `me()`. It does not expose `accessToken()`, infer an expiry, refresh credentials or retry a 401. Replace the client when your token changes. Compare the identity returned by `me()` with your own trusted tenant mapping before submitting work.
 
 ```js
-import { CloudPrint } from "cloudprint";
+import { CloudPrint } from "@cloudprint/sdk";
 
 const accessToken = process.env.CLOUDPRINT_ACCESS_TOKEN;
 if (!accessToken) throw new Error("Set CLOUDPRINT_ACCESS_TOKEN");

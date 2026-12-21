@@ -12,7 +12,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
-    "paths": { "cloudprint": ["./src/index.ts"] }
+    "paths": { "@cloudprint/sdk": ["./src/index.ts"] }
   },
   "include": ["src", "test/types.ts", "examples/*.mjs"]
 }

@@ -1,6 +1,6 @@
 {
-  "name": "cloudprint",
-  "version": "0.1.0",
+  "name": "@cloudprint/sdk",
+  "version": "0.2.0",
   "description": "CloudPrint public API client for Node.js and TypeScript",
   "license": "MIT",
   "author": "CloudPrint",

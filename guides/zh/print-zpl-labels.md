@@ -1,6 +1,6 @@
 # 用 Node.js 打印 ZPL 标签
 
-在 Node.js 服务端用 `cloudprint` 打印条码标签时，可以把生成好的 ZPL 指令作为 RAW 数据提交给 CloudPrint API。CloudPrint Agent 会从已配置好目标打印机的电脑把任务转发给该打印机。
+在 Node.js 服务端用 `@cloudprint/sdk` 打印条码标签时，可以把生成好的 ZPL 指令作为 RAW 数据提交给 CloudPrint API。CloudPrint Agent 会从已配置好目标打印机的电脑把任务转发给该打印机。
 
 [查看其他语言版本](../README.md#zpl-label-printing)
 
@@ -11,9 +11,7 @@
 创建 CloudPrint API 客户端，授予 `printers:read`、`documents:write`、`print_jobs:write` 和 `print_jobs:read` 权限。客户端密钥只保存在服务端。在 Node.js 22.17 或更高版本的项目中安装 SDK。
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## 打印一张 Code 128 条码标签

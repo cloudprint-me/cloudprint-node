@@ -1,6 +1,6 @@
 # طباعة ملصقات ZPL من Node.js
 
-يمكنك إرسال ملصق يحمل رمزًا شريطيًا من خادم Node.js إلى طابعة ملصقات تدعم ZPL باستخدام `cloudprint`. يجهّز تطبيقك أوامر الملصق ويرسلها بصيغة RAW إلى واجهة CloudPrint. ثم يمرّر CloudPrint Agent المهمة إلى الطابعة من جهاز مُعدّ للطباعة عليها.
+يمكنك إرسال ملصق يحمل رمزًا شريطيًا من خادم Node.js إلى طابعة ملصقات تدعم ZPL باستخدام `@cloudprint/sdk`. يجهّز تطبيقك أوامر الملصق ويرسلها بصيغة RAW إلى واجهة CloudPrint. ثم يمرّر CloudPrint Agent المهمة إلى الطابعة من جهاز مُعدّ للطباعة عليها.
 
 [قراءة الدليل بلغة أخرى](../README.md#zpl-label-printing)
 
@@ -11,9 +11,7 @@
 أنشئ بيانات اعتماد لعميل واجهة البرمجة بالصلاحيات `printers:read` و`documents:write` و`print_jobs:write` و`print_jobs:read`. احفظ سرّ العميل على الخادم. ثبّت الحزمة في مشروع يعمل على Node.js 22.17 أو أحدث.
 
 ```sh
-git clone --depth 1 https://github.com/cloudprint-me/cloudprint-node.git
-(cd cloudprint-node && npm ci && npm pack)
-npm install ./cloudprint-node/cloudprint-*.tgz
+npm install @cloudprint/sdk@^0.2.0
 ```
 
 ## طباعة ملصق تجريبي برمز شريطي Code 128

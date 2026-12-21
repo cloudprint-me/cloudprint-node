@@ -10,15 +10,16 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 
-const { devDependencies } = JSON.parse(readFileSync("package.json"));
+const { devDependencies, version } = JSON.parse(readFileSync("package.json"));
 const cwd = mkdtempSync(join(tmpdir(), "cloudprint-consumer-"));
 function run(cmd, args) {
   execFileSync(cmd, args, { cwd, stdio: "inherit" });
 }
 try {
   const archive = resolve(process.argv[2]);
+  assert.equal(basename(archive), `cloudprint-sdk-${version}.tgz`);
   const entries = execFileSync("tar", ["-tzf", archive], { encoding: "utf8" }).trim().split("\n");
   assert.ok(entries.includes("package/LICENSE"));
   for (const name of entries)
@@ -37,6 +38,7 @@ try {
     `@types/node@${devDependencies["@types/node"]}`,
   ]);
   run(resolve("node_modules/.bin/tsc"), [
+    "--ignoreConfig",
     "--strict",
     "--target",
     "es2023",
@@ -52,8 +54,19 @@ try {
   const guideExamples = globSync("guides/examples/*/*.mjs");
   assert.ok(guideExamples.length, "Expected runnable migration and label examples");
   const docs = [];
-  const readme = readFileSync(join(cwd, "node_modules/cloudprint/README.md"), "utf8");
+  const installed = join(cwd, "node_modules/@cloudprint/sdk");
+  const metadata = JSON.parse(readFileSync(join(installed, "package.json"), "utf8"));
+  assert.equal(metadata.name, "@cloudprint/sdk");
+  assert.equal(metadata.version, version);
+  const readme = readFileSync(join(installed, "README.md"), "utf8");
   assert.equal(readme, readFileSync("README.md", "utf8"));
+  const installGuides = globSync("guides/*/*.md");
+  assert.ok(installGuides.length);
+  for (const file of ["README.md", ...installGuides]) {
+    const source = readFileSync(file, "utf8");
+    assert.match(source, /^ *npm install @cloudprint\/sdk@\^0\.2\.0$/m, file);
+    assert.doesNotMatch(source, /git clone|\.tgz\b|\bnode cloudprint-node\//, file);
+  }
   for (const match of readme.matchAll(/\]\(([^)]+)\)/g)) {
     assert.equal(
       new URL(match[1]).protocol,
@@ -81,6 +94,7 @@ try {
     copyFileSync(file, join(cwd, file));
   }
   run(resolve("node_modules/.bin/tsc"), [
+    "--ignoreConfig",
     "--strict",
     "--target",
     "es2023",
@@ -114,8 +128,8 @@ try {
   for (const type of ["module", "commonjs"]) {
     const load =
       type === "module"
-        ? 'import { CloudPrint } from "cloudprint"'
-        : 'const { CloudPrint } = require("cloudprint")';
+        ? 'import { CloudPrint } from "@cloudprint/sdk"'
+        : 'const { CloudPrint } = require("@cloudprint/sdk")';
     run(process.execPath, [
       "--input-type",
       type,
