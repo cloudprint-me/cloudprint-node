@@ -3,7 +3,6 @@ import { generateKeyPairSync, randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { CloudPrint } from "../dist/index.js";
 
 export const contract = JSON.parse(
   readFileSync(process.env.CLOUDPRINT_OPENAPI || new URL("fixtures/openapi.json", import.meta.url)),
@@ -94,6 +93,7 @@ export function reply(res, data, status = 200, headers = {}) {
 }
 
 export async function server(t, handler) {
+  const { CloudPrint } = await import("../dist/index.js");
   const calls = [];
   const failures = [];
   const host = createServer(async (req, res) => {
